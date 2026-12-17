@@ -1,0 +1,27 @@
+{
+  "name": "@zkasuran/openclaw-accomplice",
+  "version": "0.1.0",
+  "description": "Your friends plan your surprise with your own OpenClaw assistant, which keeps it from you until the reveal.",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "dependencies": {
+    "typebox": "1.4.5"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.12.13"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "openclaw": {
+    "extensions": ["./index.ts"],
+    "compat": {
+      "pluginApi": ">=2026.12.13",
+      "minGatewayVersion": "2026.12.13"
+    },
+    "build": {
+      "openclawVersion": "2026.12.13",
+      "pluginSdkVersion": "2026.12.13"
+    }
+  }
+}

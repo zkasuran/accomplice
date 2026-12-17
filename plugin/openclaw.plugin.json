@@ -1,0 +1,41 @@
+{
+  "id": "accomplice",
+  "name": "Accomplice",
+  "description": "Lets an elf agent help friends plan a surprise for its owner, within the owner's consent.",
+  "categories": ["other"],
+  "contracts": {
+    "tools": ["accomplice_context", "accomplice_hold", "accomplice_home"]
+  },
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["honoreeDir"],
+    "properties": {
+      "honoreeDir": { "type": "string" },
+      "calendarFile": { "type": "string" },
+      "holdsFile": { "type": "string" },
+      "profileFile": { "type": "string" },
+      "consentFile": { "type": "string" },
+      "timezone": { "type": "string" },
+      "home": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["lat", "lon"],
+        "properties": { "lat": { "type": "number" }, "lon": { "type": "number" }, "radiusMeters": { "type": "number" } }
+      },
+      "presence": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source"],
+        "properties": {
+          "source": { "enum": ["node", "file"] },
+          "command": { "type": "array", "items": { "type": "string" } },
+          "file": { "type": "string" }
+        }
+      }
+    }
+  }
+}
