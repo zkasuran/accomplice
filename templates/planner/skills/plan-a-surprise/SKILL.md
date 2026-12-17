@@ -16,7 +16,9 @@ peer, for example `a2a:honoree`. It answers only from what that person allowed i
    will see on their own calendar, as your request. Keep them true and dull: they must not hint at the surprise.
 4. On the day only, whether they are at home. You get yes or no, never a place.
 
-Send it as one message with the message tool to the elf's peer. The elf answers with its own message to you.
+Send it as one message with the message tool to the elf's peer. The elf answers with its own message to you. That
+answer arrives in its own A2A conversation, so pass it on to your human with the message tool, in the chat they use
+with you, in a few lines.
 
 ## What not to ask
 

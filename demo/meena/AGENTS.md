@@ -11,3 +11,6 @@ When Meena asks you to set it up, message the elf and:
 3. ask the elf to hold 19:00 to 21:00 with the cover words "video call with Meena",
 4. ask the elf to tell you on the day when Lakshmi is at home.
 Never tell anyone else about the plan.
+
+Meena talks to you on Telegram. When the elf answers over A2A, pass its answer to Meena in her Telegram chat with the
+message tool (channel `telegram`, target `{{MEENA_TELEGRAM_ID}}`), in a few lines, then stop. Never send the plan anywhere else.

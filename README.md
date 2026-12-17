@@ -75,7 +75,7 @@ Requirements: OpenClaw 2026.12.13 or newer on Node 26, any model provider (we us
 ```bash
 # on the honoree's gateway: adds the elf, the plugin, the consent files and the isolation rules
 python3 scripts/accomplice.py honoree --profile lakshmi --owner Lakshmi --timezone Asia/Kolkata \
-  --home 11.0168,76.9558 --planner meena=https://meena.example/a2a/v1
+  --home 11.0168,76.9558 --elf-chat telegram:elf:<her Telegram id> --planner meena=https://meena.example/a2a/v1
 
 # hand the planner their entry from ~/.openclaw-lakshmi/accomplice-planners.json, then on the planner's gateway:
 python3 scripts/accomplice.py planner --profile meena --honoree lakshmi=https://lakshmi.example/a2a/v1 \
@@ -87,10 +87,15 @@ python3 scripts/accomplice.py check --profile lakshmi
 
 `check` prints PASS or FAIL for each of the nine isolation rules. Tokens live in each profile's `.env` (mode 600).
 
+`--elf-chat` gives the elf its own chat. Add a second bot to her gateway first (here the Telegram account `elf`).
+The script binds it to the elf and lets only her id write to it. Her assistant keeps its own bot. Both commands keep
+the bindings and deny rules a profile already has.
+
 ## Try the staged demo
 
 `demo/` holds the two staged personas used in every run above, Lakshmi and Meena, with Lakshmi's calendar, consent
-and "Friends may know" list. The people are staged; the gateways, the A2A traffic and the model calls are real.
+and "Friends may know" list. The people are staged; the gateways, the A2A traffic and the model calls are real. In the
+demo rig each of them talks to their own claw on Telegram. Lakshmi's elf has a bot of its own (`demo/README.md`).
 
 ## Files
 

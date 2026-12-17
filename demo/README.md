@@ -9,3 +9,11 @@ Both people are staged personas. Their gateways, the A2A messages between them a
 
 Copy each folder into the matching agent workspace after `scripts/accomplice.py honoree` and `planner`, then ask Meena's
 claw: "I'm flying home on the 24th to surprise Amma. Please set it up with her elf now."
+
+## On Telegram
+
+The demo rig uses three Telegram bots. Lakshmi's gateway has two: account `assistant` for her assistant and
+account `elf` for her elf, which stays silent until the reveal. Meena's gateway has one, for her claw. Each bot uses
+`dmPolicy: allowlist` with its person's numeric Telegram id, so nobody else can write to it. Put those ids in place of
+`{{LAKSHMI_TELEGRAM_ID}}` and `{{MEENA_TELEGRAM_ID}}` in the copied rules. In our rig one person plays both
+Lakshmi and Meena.
