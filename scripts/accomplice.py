@@ -7,7 +7,7 @@
 
 honoree: adds the elf agent, installs the Accomplice plugin, writes the consent files and rules, locks the main
          assistant out of the elf (file tools inside its workspace, no shell, no session or gateway tools, agent to
-         agent off) and binds each planner's A2A peer to the elf. Tokens go to the profile's .env (mode 600) and a
+         agent off, no phone tools) and binds each planner's A2A peer to the elf. Tokens go to the profile's .env (mode 600) and a
          planner file you hand to each planner. Nothing secret is printed.
 planner: adds the honoree's elf as an A2A peer and installs the plan-a-surprise skill.
 check:   reads the honoree profile's config and prints PASS or FAIL for every isolation rule.
@@ -23,8 +23,8 @@ import sys
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 TEMPLATES = REPO / "templates"
-MAIN_DENY = ["group:runtime", "group:sessions", "browser", "apply_patch", "message", "gateway", "accomplice_*"]
-ELF_DENY = ["group:runtime", "group:sessions", "browser", "apply_patch", "gateway"]
+MAIN_DENY = ["group:runtime", "group:sessions", "group:automation", "group:ui", "group:nodes", "group:github", "apply_patch", "message", "accomplice_*"]
+ELF_DENY = ["group:runtime", "group:sessions", "group:automation", "group:ui", "group:nodes", "group:github", "group:web", "apply_patch"]
 
 
 def oc(profile, *args, check=True):
@@ -146,7 +146,8 @@ def check(a):
     main_t, elf_t = ents.get("main", {}).get("tools", {}), ents.get("elf", {}).get("tools", {})
     rules = [
         ("main file tools stay in its workspace", main_t.get("fs", {}).get("workspaceOnly") is True),
-        ("main has no shell, session, gateway or message tools", all(x in main_t.get("deny", []) for x in MAIN_DENY)),
+        ("main has no shell, session, gateway, UI, phone or message tools", all(x in main_t.get("deny", []) for x in MAIN_DENY)),
+        ("elf has no shell, session, gateway, UI, phone or web tools", all(x in elf_t.get("deny", []) for x in ELF_DENY)),
         ("elf file tools stay in its workspace", elf_t.get("fs", {}).get("workspaceOnly") is True),
         ("agent to agent access is off", c.get("tools", {}).get("agentToAgent", {}).get("enabled") is False),
         ("session tools see only their own session", c.get("tools", {}).get("sessions", {}).get("visibility") == "self"),

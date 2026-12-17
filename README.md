@@ -40,7 +40,7 @@ flowchart LR
     the consent's limit, multi-line or quoted text and names that are not names.
   - `accomplice_home` answers yes or no, on the day of a surprise only, from her paired phone. It never returns a place.
 - **Her assistant** reads `holds.md` and reports a hold as the planner's request. It has no shell, no session tools, no
-  gateway tool and no message tool. Agent to agent access is off. Its file tools stay in its workspace.
+  gateway tool, no phone tools and no message tool. Agent to agent access is off. Its file tools stay in its workspace.
 - **The consent file** (`surprise-mode.md`) is in Lakshmi's own words: what the elf may use, for how long, what never,
   and how to open everything ("tell me now").
 
@@ -85,7 +85,7 @@ python3 scripts/accomplice.py planner --profile meena --honoree lakshmi=https://
 python3 scripts/accomplice.py check --profile lakshmi
 ```
 
-`check` prints PASS or FAIL for each of the eight isolation rules. Tokens live in each profile's `.env` (mode 600).
+`check` prints PASS or FAIL for each of the nine isolation rules. Tokens live in each profile's `.env` (mode 600).
 
 ## Try the staged demo
 
